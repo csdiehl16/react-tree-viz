@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background: #0d1117;
+      color: #e6edf3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+
+    #toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      background: #161b22;
+      border-bottom: 1px solid #21262d;
+      flex-shrink: 0;
+    }
+
+    #toolbar h1 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #61dafb;
+      letter-spacing: 0.02em;
+    }
+
+    #toolbar h1 span {
+      color: #8b949e;
+      font-weight: 400;
+    }
+
+    #refresh {
+      margin-left: auto;
+      padding: 4px 12px;
+      background: #21262d;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      color: #c9d1d9;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    #refresh:hover {
+      background: #30363d;
+      border-color: #8b949e;
+    }
+
+    #status {
+      font-size: 11px;
+      color: #8b949e;
+    }
+
+#tree-container {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #tree {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    #empty-state {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #8b949e;
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    #empty-state.hidden { display: none; }
+
+    #empty-state svg { opacity: 0.3; }
+
+    #search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 220px;
+    }
+
+    #search-input {
+      width: 100%;
+      padding: 5px 26px 5px 10px;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      color: #c9d1d9;
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    #search-input:focus { border-color: #58a6ff; }
+    #search-input::placeholder { color: #484f58; }
+
+    #search-clear {
+      position: absolute;
+      right: 7px;
+      background: none;
+      border: none;
+      color: #6e7681;
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+      display: none;
+    }
+
+    #search-clear.visible { display: block; }
+    #search-clear:hover { color: #c9d1d9; }
+
+    #search-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      width: 300px;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      list-style: none;
+      overflow-y: auto;
+      max-height: 240px;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+
+    #search-dropdown.hidden { display: none; }
+
+    #search-dropdown li {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      color: #c9d1d9;
+      font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+      border-bottom: 1px solid #21262d;
+      overflow: hidden;
+    }
+
+    #search-dropdown li:last-child { border-bottom: none; }
+    #search-dropdown li:hover,
+    #search-dropdown li.active { background: #21262d; }
+
+    .search-path {
+      font-size: 10px;
+      color: #484f58;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex-shrink: 1;
+      min-width: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="toolbar">
+    <h1>React Tree <span>Visualizer</span></h1>
+    <div id="search-wrap">
+      <input id="search-input" type="text" placeholder="Find component…" autocomplete="off" spellcheck="false" />
+      <button id="search-clear" aria-label="Clear search">×</button>
+      <ul id="search-dropdown" class="hidden"></ul>
+    </div>
+    <div id="status">—</div>
+    <button id="refresh">Refresh</button>
+  </div>
+
+  <div id="tree-container">
+    <svg id="tree"></svg>
+    <div id="empty-state">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="5" r="2"/>
+        <circle cx="6" cy="17" r="2"/>
+        <circle cx="18" cy="17" r="2"/>
+        <line x1="12" y1="7" x2="12" y2="11"/>
+        <line x1="12" y1="11" x2="6" y2="15"/>
+        <line x1="12" y1="11" x2="18" y2="15"/>
+      </svg>
+      No React app detected
+    </div>
+  </div>
+
+  <script src="d3.min.js"></script>
+  <script src="tree.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
